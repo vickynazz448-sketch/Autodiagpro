@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn a safe, step-by-step car battery and charging system diagnosis using visual checks, battery voltage, cranking voltage and alternator output.">
+<title>Battery & Charging System Diagnosis | AutoDiagPro</title>
+<link rel="icon" type="image/png" href="/file_000000009d948211a3ba60e4f6bfdb7c.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02070b;color:#eafcff;font:16px/1.65 Arial,sans-serif}header{padding:16px 20px;border-bottom:1px solid #16404b;background:#020b10}header a{color:#00d9ff;text-decoration:none;font-weight:800;font-size:22px}.wrap{max-width:900px;margin:auto;padding:28px 18px 60px}h1,h2{line-height:1.2;color:#72eaff}h1{font-size:clamp(30px,6vw,48px)}h2{font-size:23px;margin-top:30px}.lead,.muted{color:#a8c0c7}.card{padding:18px;margin:14px 0;border:1px solid #16404b;border-radius:15px;background:#07141b}.step{border-left:3px solid #00d9ff;padding:10px 14px;margin:12px 0;background:#061820;border-radius:8px}.warn{border-left-color:#f59e0b}.ok{border-left-color:#22c55e}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{padding:10px;border:1px solid #21414a;text-align:left}th{color:#72eaff;background:#0b2028}.pill{display:inline-block;border:1px solid #1d6877;border-radius:30px;padding:4px 9px;color:#a8efff;font-size:12px}a.btn{display:inline-block;margin-top:14px;padding:11px 16px;border-radius:9px;background:#00cfe8;color:#021015;text-decoration:none;font-weight:800}footer{border-top:1px solid #16404b;padding:22px;text-align:center;color:#77939b;font-size:13px}
+</style>
+</head>
+<body>
+<header><a href="/">AutoDiagPro</a></header>
+<main class="wrap">
+<span class="pill">PRACTICAL DIAGNOSTIC GUIDE</span>
+<h1>Battery & Charging System Diagnosis</h1>
+<p class="lead">A step-by-step workflow to separate a weak battery, poor cable connection, starter load issue and charging-system fault. Use the vehicle manufacturer's specifications whenever they differ from the general reference values below.</p>
+<div class="card"><strong>Tools:</strong> Digital multimeter, battery tester if available, eye protection and the vehicle-specific wiring/service information.<br><strong>Safety:</strong> Keep hands, leads and clothing clear of belts and fans. Never disconnect the battery while the engine is running. Do not short battery terminals. Stop if the battery is swollen, leaking, hot or damaged.</div>
+<h2>1. Start with the complaint</h2>
+<ul><li>Slow crank, single click, repeated clicking, or no crank?</li><li>Battery warning lamp on while engine is running?</li><li>Headlamps dim, battery repeatedly goes flat, or jump-start needed?</li><li>Record recent battery replacement, accessory installation or repair history.</li></ul>
+<h2>2. Visual inspection — engine OFF</h2>
+<div class="step">Check battery case for swelling, cracks or leakage. If damaged, do not continue testing; arrange safe battery service.</div>
+<div class="step">Inspect positive and negative terminals for looseness, corrosion or heat damage. Check battery hold-down and visible engine/body ground straps.</div>
+<div class="step">Inspect the alternator belt and wiring visually. Keep clear of moving parts; follow the service procedure before touching or adjusting the belt.</div>
+<h2>3. Measure battery voltage — engine OFF</h2>
+<p>Set the multimeter to DC volts. Place the red probe on battery positive and black probe on battery negative. Measure after the vehicle has been off and the battery has rested, where practical.</p>
+<table><tr><th>Approx. rested voltage</th><th>General indication</th></tr><tr><td>12.6–12.8 V</td><td>Usually well charged for a conventional 12 V lead-acid battery.</td></tr><tr><td>12.4 V</td><td>Partially charged; recharge/test as appropriate.</td></tr><tr><td>12.2 V or lower</td><td>Low state of charge is likely; charge and test before condemning components.</td></tr></table>
+<p class="muted">Temperature, battery chemistry, recent charging and vehicle sleep strategy affect readings. AGM/EFB and smart-battery systems require their specified procedures.</p>
+<h2>4. Check cranking voltage</h2>
+<div class="step warn">Keep probes secure and away from moving parts. Have an assistant crank only when safe. Follow the manufacturer's test conditions and minimum voltage specification.</div>
+<p>Record the lowest voltage during cranking. A large drop can indicate a discharged/weak battery, excessive starter current, or resistance in cables and connections. Voltage alone does not identify which one.</p>
+<h2>5. Check charging system</h2>
+<p>With the engine running, measure across the battery terminals and compare with the vehicle's specified charging strategy. A conventional system often operates around 13.5–14.8 V, but smart charging systems may intentionally vary voltage and can show values outside that range.</p>
+<div class="step">Switch on electrical loads only as directed by the service procedure. Observe whether charging voltage responds normally and check for warning lamps or related DTCs.</div>
+<div class="step warn">Do not condemn an alternator from one voltage reading. Check belt drive, alternator control/communication, battery condition, wiring, fuses and grounds using the correct wiring diagram.</div>
+<h2>6. Voltage-drop checks</h2>
+<p>When the starter or alternator circuit is loaded, measure voltage drop across the positive cable path and the ground path using the manufacturer's test method. Excessive drop points toward resistance at a cable, terminal, connection or ground. Use the vehicle's limit; do not apply a universal threshold to every model.</p>
+<h2>7. Confirm the cause before replacing parts</h2>
+<div class="step ok"><strong>Battery:</strong> Fully charge, then perform the correct conductance/load test. Replace only if it fails the specified test.</div>
+<div class="step ok"><strong>Cables/grounds:</strong> Repair the connection or cable where inspection and loaded voltage-drop testing prove excessive resistance.</div>
+<div class="step ok"><strong>Alternator/control:</strong> Confirm belt, power, ground, control signal and charging output according to OEM procedure before replacement.</div>
+<div class="step ok"><strong>Starter:</strong> If battery and cables pass, test starter command and current draw using approved equipment and procedures.</div>
+<h2>Diagnostic record</h2>
+<div class="card"><p>Record vehicle make/model/year, battery type and age, customer complaint, rested battery voltage, cranking minimum, running voltage, DTCs, voltage-drop readings and the final proof test. This makes the conclusion traceable.</p></div>
+<p class="muted">This guide is general education, not a substitute for the exact vehicle's OEM repair information. High-voltage hybrid/EV systems require trained personnel and dedicated safety procedures.</p>
+<a class="btn" href="/">← Back to AutoDiagPro</a>
+</main>
+<footer>AutoDiagPro · Practical automotive diagnostic learning</footer>
+</body></html>
