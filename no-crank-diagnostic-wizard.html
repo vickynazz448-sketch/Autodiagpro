@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Use AutoDiagPro's no-crank and slow-crank diagnostic wizard to plan safe battery, starter, cable and control-circuit checks.">
+<title>No-Crank & Slow-Crank Diagnostic Wizard | AutoDiagPro</title>
+<link rel="icon" type="image/png" href="/file_000000009d948211a3ba60e4f6bfdb7c.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02070b;color:#eafcff;font:16px/1.6 Arial,sans-serif}header{padding:15px 18px;border-bottom:1px solid #16404b}header a{color:#00d9ff;text-decoration:none;font-size:22px;font-weight:800}.wrap{max-width:850px;margin:auto;padding:26px 16px 55px}h1,h2{color:#78eaff;line-height:1.2}h1{font-size:clamp(29px,6vw,44px)}.muted{color:#a7c0c7}.panel{background:#07151c;border:1px solid #16404b;border-radius:16px;padding:18px;margin:15px 0}label{display:block;color:#bdeef5;font-weight:700;margin:14px 0 6px}select{width:100%;padding:13px;border-radius:9px;border:1px solid #28606b;background:#020b10;color:#effcff;font-size:16px}button{margin-top:18px;padding:13px 18px;border:0;border-radius:9px;background:#00d2e8;color:#021015;font-weight:800;font-size:15px;cursor:pointer}.result{display:none;margin-top:18px;padding:17px;border:1px solid #168397;border-radius:13px;background:#04141a}.result h2{margin-top:0}.step{padding:11px 13px;margin:9px 0;border-left:3px solid #00d9ff;background:#09212a;border-radius:7px}.warning{border-left-color:#f59e0b}.ok{border-left-color:#22c55e}a{color:#62eaff}footer{padding:20px;text-align:center;color:#77939b;border-top:1px solid #16404b}
+</style></head><body><header><a href="/">AutoDiagPro</a></header><main class="wrap">
+<p class="muted">INTERACTIVE DIAGNOSTIC WORKFLOW</p><h1>No-Crank & Slow-Crank Diagnostic Wizard</h1>
+<p class="muted">Choose the symptom to get a sensible test sequence. This tool helps organise checks; it does not identify a failed part without measurements.</p>
+<div class="panel">
+<label for="symptom">What happens when you turn the key or press START?</label>
+<select id="symptom"><option value="silent">No sound / no crank</option><option value="click">One click or repeated clicking</option><option value="slow">Engine cranks slowly</option><option value="normal">Engine cranks normally but does not start</option></select>
+<label for="lamps">What happens to the dashboard/headlamps?</label>
+<select id="lamps"><option value="normal">Lights remain bright / dashboard normal</option><option value="dim">Lights become very dim or reset</option><option value="off">Dashboard goes off / power cuts out</option><option value="unknown">Not checked</option></select>
+<label for="voltage">Rested battery voltage (engine OFF), if measured</label>
+<select id="voltage"><option value="unknown">Not measured</option><option value="good">12.6 V or higher</option><option value="mid">12.3–12.5 V</option><option value="low">Below 12.3 V</option></select>
+<label for="gear">Transmission position during test</label>
+<select id="gear"><option value="auto">Automatic: Park / Neutral</option><option value="manual">Manual: Neutral, clutch fully depressed</option><option value="other">Other / unsure</option></select>
+<button type="button" id="run">Build diagnostic test plan</button>
+<div class="result" id="result" aria-live="polite"></div>
+</div>
+<div class="panel"><h2>Safety first</h2><div class="step warning">Secure the vehicle, apply the parking brake and keep clear of belts/fans. Do not bridge starter terminals or bypass interlocks.</div><div class="step warning">If the battery is swollen, leaking, hot or damaged, stop and arrange safe battery service. Hybrid/EV high-voltage systems require trained personnel.</div><p class="muted">Use the exact vehicle wiring diagram, OEM specifications and scan-tool service functions. Never replace a starter, battery or control module based only on a symptom.</p></div>
+<p><a href="/battery-charging-system-diagnosis.html">Open Battery & Charging System Diagnosis →</a></p>
+</main><footer>AutoDiagPro · Evidence-led automotive diagnosis</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function add(title,body,kind){return '<div class="step '+(kind||'')+'"><b>'+title+'</b><br>'+body+'</div>'}
+$('run').addEventListener('click',function(){
+const s=$('symptom').value,l=$('lamps').value,v=$('voltage').value,g=$('gear').value;let out='<h2>Recommended checks</h2>';
+if(v==='low'||v==='mid'||l==='dim'||l==='off')out+=add('1. Verify battery condition','Charge the battery as specified, then perform the correct battery conductance/load test. A low state of charge can cause clicking, slow crank or module resets.','warning');
+else out+=add('1. Establish a reliable supply','Inspect battery terminals and main connections. Measure battery voltage and test battery condition; an open-circuit voltage alone does not prove battery health.');
+if(s==='silent'){
+out+=add('2. Check start authorisation','Confirm Park/Neutral or clutch interlock, key recognition, immobiliser messages and brake/clutch switch status using the vehicle information and scan data.');
+out+=add('3. Check starter command','Using the wiring diagram, verify the start request and relay/control output. Do not jumper terminals. If command is absent, trace the relevant fuse, relay, switch, module and network conditions.');
+out+=add('4. Check starter main circuit','If the correct command reaches the starter, perform loaded positive and ground voltage-drop tests and follow the OEM starter test procedure.');
+}else if(s==='click'){
+out+=add('2. Locate the click','Determine whether the sound comes from a starter relay or starter solenoid. Repeated clicking often accompanies low supply voltage or high-resistance connections.');
+out+=add('3. Test under load','Measure battery voltage during crank request and voltage drop across positive and ground paths. If supply and cables pass, test starter current draw and command according to OEM procedure.');
+}else if(s==='slow'){
+out+=add('2. Measure cranking voltage','Record minimum battery voltage during cranking and compare with the manufacturer specification. Check battery state of charge and temperature conditions.');
+out+=add('3. Measure cable voltage drop','Test positive and ground paths while cranking. Excessive drop indicates resistance in the cable, terminal or connection.');
+out+=add('4. Check mechanical/load factors','If battery and cables pass, assess starter current draw and engine mechanical rotation using the approved procedure.');
+}else{
+out+=add('2. Move to engine-performance diagnosis','Read all engine and immobiliser DTCs, confirm live data and check whether the ECU sees engine speed during cranking.');
+out+=add('3. Verify fundamentals','Check fuel delivery, ignition/injection enable, compression and timing using vehicle-specific procedures. Do not assume a fuel-pump fault from crank/no-start alone.');
+}
+if(g==='other')out+=add('Transmission/interlock note','Confirm the correct start position and interlock operation before proceeding. Do not bypass a safety interlock.','warning');
+out+=add('4. Record proof','Save DTCs, battery and cranking voltage, voltage-drop readings, command status and the post-repair verification result. Replace only the component proven faulty.','ok');
+$('result').innerHTML=out;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+</script></body></html>
